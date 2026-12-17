@@ -11,400 +11,199 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#030303;
-    --gold:#c9a24b;
-    --gold2:#f1d98a;
-    --gold3:#8a6a24;
-    --ink:#fffaf0;
-    --muted:#d8c69c;
-    --line:rgba(201,162,75,.48);
+    --bg:#070707; --bg2:#101010; --card:#0d0d0d;
+    --gold:#c9a24b; --gold2:#f1d98a; --gold3:#8a6a24;
+    --ink:#f5edd8; --muted:#cbbd97; --line:rgba(201,162,75,.45);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;
-    min-height:100svh;
-    overflow-x:hidden;
-    color:var(--ink);
-    font-family:"Tajawal",system-ui,sans-serif;
-    background:
-      radial-gradient(900px 560px at 50% -12%, rgba(201,162,75,.17), transparent 62%),
-      radial-gradient(760px 560px at 92% 112%, rgba(201,162,75,.11), transparent 64%),
-      linear-gradient(118deg,#020202 0%,#151310 24%,#030303 48%,#191611 72%,#020202 100%);
-    background-size:100% 100%,100% 100%,220% 220%;
-    animation:silkBody 18s ease-in-out infinite alternate;
+    margin:0; background:
+      radial-gradient(900px 520px at 50% -10%, rgba(201,162,75,.18), transparent 60%),
+      radial-gradient(700px 500px at 90% 110%, rgba(201,162,75,.10), transparent 60%),
+      var(--bg);
+    color:var(--ink); font-family:"Tajawal",system-ui,sans-serif;
+    min-height:100svh; overflow-x:hidden;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
-  @keyframes silkBody{from{background-position:0 0,0 0,0% 45%}to{background-position:0 0,0 0,100% 55%}}
-  button{font-family:inherit;cursor:pointer;min-height:44px}
-  .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
-  .bg-waves{
-    position:fixed;inset:-4% -8%;width:116%;height:108%;z-index:0;pointer-events:none;opacity:.72;
-    animation:waveDrift 16s ease-in-out infinite alternate;
-  }
-  @keyframes waveDrift{from{transform:translate3d(-1.2%,-.6%,0) scale(1.01)}to{transform:translate3d(1.2%,.8%,0) scale(1.035)}}
-  #falling{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-  #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+  button{font-family:inherit; cursor:pointer; min-height:44px}
+  #sparkles{position:fixed; inset:0; pointer-events:none; z-index:0}
+  #confetti{position:fixed; inset:0; pointer-events:none; z-index:60}
 
-  /* ---------- Surprise envelope ---------- */
+  /* ---------- Envelope scene ---------- */
   #scene{
-    position:relative;z-index:2;min-height:100svh;overflow:hidden;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:34px 18px 52px;text-align:center;
-    transition:opacity .7s ease,transform .7s ease;
+    position:relative; z-index:2; min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:32px 18px 48px; text-align:center; transition:opacity .7s ease, transform .7s ease;
   }
-  #scene.gone{opacity:0;transform:translateY(-24px) scale(.985);pointer-events:none;position:absolute;inset:0}
-  .scene-roses{position:absolute;width:clamp(138px,24vw,230px);pointer-events:none;opacity:.96;z-index:0;
-    filter:drop-shadow(0 18px 28px rgba(0,0,0,.72));transform-origin:18% 18%;animation:roseSway 7s ease-in-out infinite alternate}
-  .scene-roses.tl{top:-10px;left:-12px}
-  .scene-roses.br{right:-12px;bottom:-10px;transform:rotate(180deg);transform-origin:50% 50%;animation-name:roseSwayB}
-  @keyframes roseSway{from{transform:rotate(-1.6deg) translateY(0)}to{transform:rotate(1.8deg) translateY(7px)}}
-  @keyframes roseSwayB{from{transform:rotate(178.4deg) translateY(0)}to{transform:rotate(181.8deg) translateY(7px)}}
-  .scene-kicker,.scene-title,.scene-sub,.env-stage,.open-hint{position:relative;z-index:1}
-  .scene-kicker{letter-spacing:.34em;color:var(--gold2);font-size:.82rem;font-weight:800;margin:0 0 8px}
-  .scene-title{
-    font-family:"Aref Ruqaa",serif;font-size:clamp(2.35rem,9vw,4rem);line-height:1.45;margin:0;
-    background:linear-gradient(115deg,#8a6a24,#fff0b8 42%,#c9a24b 68%,#f6e3a1);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 8px 22px rgba(201,162,75,.18));
-  }
-  .scene-sub{color:var(--muted);margin:4px 0 30px;font-size:1.06rem}
-  .env-stage{perspective:1200px;padding-top:72px}
+  #scene.gone{opacity:0; transform:translateY(-24px) scale(.98); pointer-events:none; position:absolute; inset:0}
+  .scene-kicker{letter-spacing:.35em; color:var(--gold2); font-size:.8rem; font-weight:700; margin:0 0 10px}
+  .scene-title{font-family:"Aref Ruqaa",serif; font-size:clamp(2rem,8vw,3.4rem); margin:0; line-height:1.5;
+    background:linear-gradient(120deg,#9a7a2e,#f6e3a1 45%,#c9a24b 70%,#f1d98a);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .scene-sub{color:var(--muted); margin:6px 0 34px; font-size:1.05rem}
+
+  .env-stage{perspective:1200px; padding-top:70px}
   .envelope{
-    position:relative;width:min(88vw,540px);aspect-ratio:1.58/1;border:0;padding:0;background:none;
-    filter:drop-shadow(0 32px 52px rgba(0,0,0,.78));
+    position:relative; width:min(88vw,540px); aspect-ratio:1.58/1; border:0; padding:0; background:none;
+    filter:drop-shadow(0 30px 50px rgba(0,0,0,.75));
   }
-  .envelope:focus-visible,.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
   .env-body{
-    position:absolute;inset:0;z-index:1;border-radius:10px;overflow:hidden;
-    background:
-      linear-gradient(118deg,rgba(255,240,190,.08),transparent 34%,rgba(201,162,75,.10) 58%,transparent 82%),
-      linear-gradient(160deg,#1d1b17,#070707 55%,#171410);
-    border:1px solid var(--gold);
-    box-shadow:inset 0 0 0 6px #070707,inset 0 0 0 7px rgba(201,162,75,.38);
+    position:absolute; inset:0; z-index:1; border-radius:14px; overflow:hidden;
+    background:linear-gradient(160deg,#1c1c1c,#0a0a0a 55%,#161310);
+    border:1px solid var(--line);
+    box-shadow:inset 0 0 0 6px #0a0a0a, inset 0 0 0 7px rgba(201,162,75,.35);
   }
-  .env-body::before,.env-body::after{content:"";position:absolute;inset:0}
-  .env-body::before{
-    background:
-      linear-gradient(115deg,transparent 49.6%,rgba(201,162,75,.30) 50%,transparent 50.4%),
-      linear-gradient(-115deg,transparent 49.6%,rgba(201,162,75,.30) 50%,transparent 50.4%);
-  }
-  .env-body::after{background:radial-gradient(430px 210px at 50% 116%,rgba(201,162,75,.24),transparent 66%)}
+  .env-body::before,.env-body::after{content:""; position:absolute; inset:0}
+  .env-body::before{background:linear-gradient(115deg,transparent 49.6%,rgba(201,162,75,.28) 50%,transparent 50.4%),
+    linear-gradient(-115deg,transparent 49.6%,rgba(201,162,75,.28) 50%,transparent 50.4%)}
+  .env-body::after{background:radial-gradient(420px 200px at 50% 115%, rgba(201,162,75,.22), transparent 65%)}
   .env-letter{
-    position:absolute;left:6%;right:6%;top:7%;height:88%;z-index:0;
-    background:
-      radial-gradient(340px 170px at 50% 0%,rgba(201,162,75,.18),transparent 65%),
-      linear-gradient(180deg,#181611,#0a0a09);
-    border:1px solid var(--gold);border-radius:6px;
-    box-shadow:inset 0 0 0 5px #0a0a09,inset 0 0 0 6px rgba(201,162,75,.42);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    padding:0 14px;text-align:center;
+    position:absolute; left:6%; right:6%; top:7%; height:88%; z-index:0;
+    background:linear-gradient(180deg,#171512,#0d0c0a); border:1px solid var(--gold);
+    border-radius:120px 120px 10px 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    padding:0 14px; text-align:center;
     transition:transform 1.1s cubic-bezier(.2,.8,.25,1) .55s;
   }
-  .env-letter .l-small{color:var(--muted);font-size:.92rem;letter-spacing:.14em}
-  .env-letter .l-names{font-family:"Aref Ruqaa",serif;font-size:clamp(1.3rem,5.5vw,2.1rem);color:var(--gold2);line-height:1.6}
+  .env-letter .l-names{font-family:"Aref Ruqaa",serif; font-size:clamp(1.3rem,5.5vw,2.1rem); color:var(--gold2); line-height:1.6}
+  .env-letter .l-small{color:var(--muted); font-size:.9rem; letter-spacing:.15em}
   .env-flap{
-    position:absolute;left:0;right:0;top:0;height:56%;z-index:3;
-    background:linear-gradient(180deg,#242119,#100f0d);
+    position:absolute; left:0; right:0; top:0; height:56%; z-index:3;
+    background:linear-gradient(180deg,#22201b,#100f0d);
     clip-path:polygon(0 0,100% 0,50% 100%);
-    transform-origin:top center;transition:transform .9s cubic-bezier(.4,0,.2,1);backface-visibility:hidden;
+    border-top:1px solid var(--line);
+    transform-origin:top center; transition:transform .9s cubic-bezier(.4,0,.2,1); backface-visibility:hidden;
   }
-  .env-flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(241,217,138,.17),transparent 62%)}
-  .env-front{
-    position:absolute;inset:0;z-index:2;border-radius:10px;pointer-events:none;opacity:.94;
+  .env-flap::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg,rgba(241,217,138,.16),transparent 60%)}
+  .env-front{position:absolute; inset:0; z-index:2; border-radius:14px; pointer-events:none;
     background:
-      linear-gradient(to top right,rgba(25,23,19,.97) 49.5%,transparent 50%),
-      linear-gradient(to top left,rgba(25,23,19,.97) 49.5%,transparent 50%);
-    background-size:51% 62%;background-position:bottom left,bottom right;background-repeat:no-repeat;
-  }
+      linear-gradient(to top right, rgba(24,22,18,.96) 49.5%, transparent 50%),
+      linear-gradient(to top left, rgba(24,22,18,.96) 49.5%, transparent 50%);
+    background-size:51% 62%; background-position:bottom left,bottom right; background-repeat:no-repeat;
+    opacity:.92}
   .seal{
-    position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);
-    width:92px;height:92px;border-radius:50%;
-    background:radial-gradient(circle at 32% 28%,#fff3bd,#d9b45c 42%,#96742a 78%,#6e521a);
-    box-shadow:0 12px 28px rgba(0,0,0,.68),inset 0 0 0 3px rgba(80,58,10,.55),inset 0 0 0 6px rgba(255,240,190,.52);
-    display:flex;align-items:center;justify-content:center;
-    transition:opacity .45s ease,transform .45s ease;
-    animation:sealPulse 2.2s ease-in-out infinite;
+    position:absolute; z-index:4; left:50%; top:52%; transform:translate(-50%,-50%);
+    width:92px; height:92px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #ffeeb8, #d9b45c 42%, #96742a 78%, #6e521a);
+    box-shadow:0 10px 26px rgba(0,0,0,.65), inset 0 0 0 3px rgba(80,58,10,.55), inset 0 0 0 6px rgba(255,240,190,.5);
+    display:flex; align-items:center; justify-content:center;
+    transition:opacity .45s ease, transform .45s ease;
+    animation:pulse 2.2s ease-in-out infinite;
   }
-  @keyframes sealPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
-  .seal svg{width:54px;height:54px}
-  .open-hint{margin-top:30px;color:var(--gold2);font-weight:800;font-size:1.06rem;animation:bob 2s ease-in-out infinite}
-  .open-hint small{display:block;color:var(--muted);font-weight:400;margin-top:4px;font-size:.92rem}
+  @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+  .seal svg{width:52px;height:52px}
+  .open-hint{margin-top:30px; color:var(--gold2); font-weight:700; font-size:1.05rem; animation:bob 2s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-  .envelope.opening .env-flap{transform:rotateX(178deg);z-index:0}
-  .envelope.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(.6);animation:none}
+  .open-hint small{display:block; color:var(--muted); font-weight:400; margin-top:4px; font-size:.9rem}
+
+  .envelope.opening .env-flap{transform:rotateX(178deg); z-index:0}
+  .envelope.opening .seal{opacity:0; transform:translate(-50%,-50%) scale(.6); animation:none}
   .envelope.opening .env-letter{transform:translateY(-62%) scale(1.04)}
 
-  /* ---------- Invitation card: black silk, gold waves, roses, rings ---------- */
-  #invite{position:relative;z-index:2;display:none;padding:18px 12px 52px}
-  #invite.show{display:block;animation:rise 1s cubic-bezier(.2,.8,.25,1) both}
-  @keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+  /* ---------- Invitation ---------- */
+  #invite{position:relative; z-index:2; display:none; padding:26px 14px 56px}
+  #invite.show{display:block; animation:rise 1s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes rise{from{opacity:0; transform:translateY(46px)}to{opacity:1; transform:none}}
   .card{
-    position:relative;overflow:hidden;isolation:isolate;text-align:center;
-    width:min(100%,700px);min-height:min(940px,calc(100svh - 36px));margin:0 auto;
-    padding:clamp(30px,6vw,54px) clamp(22px,6vw,58px) clamp(38px,7vw,58px);
-    border:1px solid var(--gold);border-radius:7px;
-    background:
-      radial-gradient(620px 380px at 50% 4%,rgba(241,217,138,.13),transparent 62%),
-      radial-gradient(560px 460px at 0% 0%,rgba(255,250,240,.055),transparent 58%),
-      radial-gradient(560px 460px at 100% 100%,rgba(255,250,240,.05),transparent 58%),
-      linear-gradient(116deg,#020202 0%,#171410 23%,#050505 47%,#1b1711 72%,#020202 100%);
-    background-size:100% 100%,100% 100%,100% 100%,230% 230%;
-    animation:silkCard 16s ease-in-out infinite alternate;
-    box-shadow:0 42px 95px rgba(0,0,0,.84),inset 0 0 90px rgba(201,162,75,.065);
+    max-width:680px; margin:0 auto; position:relative; text-align:center;
+    background:linear-gradient(180deg,#121110,#090909 40%,#100e0b);
+    border:1px solid var(--gold); border-radius:340px 340px 26px 26px;
+    padding:64px 30px 44px;
+    box-shadow:0 40px 90px rgba(0,0,0,.8), inset 0 0 80px rgba(201,162,75,.07);
   }
-  @keyframes silkCard{
-    from{background-position:0 0,0 0,0 0,0% 42%}
-    to{background-position:0 0,0 0,0 0,100% 58%}
-  }
-  .card::before,.card::after{content:"";position:absolute;pointer-events:none;z-index:6}
-  .card::before{inset:10px;border:1px solid rgba(241,217,138,.72)}
-  .card::after{inset:16px;border:1px solid rgba(201,162,75,.30)}
-  .card-waves{
-    position:absolute;inset:-5% -12%;width:124%;height:110%;z-index:1;pointer-events:none;opacity:.9;
-    animation:cardWaveDrift 15s ease-in-out infinite alternate;
-  }
-  @keyframes cardWaveDrift{from{transform:translate3d(-1.4%,-.7%,0)}to{transform:translate3d(1.4%,.9%,0)}}
-  .silk-sheen{
-    position:absolute;inset:-35% -70%;z-index:1;pointer-events:none;
-    background:linear-gradient(104deg,transparent 38%,rgba(255,238,184,.075) 48%,rgba(201,162,75,.13) 52%,transparent 63%);
-    transform:translateX(-38%) rotate(2deg);
-    animation:sheenMove 9s ease-in-out infinite alternate;
-  }
-  @keyframes sheenMove{from{transform:translateX(-42%) rotate(2deg)}to{transform:translateX(42%) rotate(2deg)}}
-  .card-roses{
-    position:absolute;z-index:2;width:clamp(150px,34vw,248px);pointer-events:none;
-    filter:drop-shadow(0 20px 30px rgba(0,0,0,.76));
-  }
-  .card-roses.tl{top:-12px;left:-14px;transform-origin:16% 16%;animation:roseSway 7.5s ease-in-out infinite alternate}
-  .card-roses.br{right:-14px;bottom:-12px;transform:rotate(180deg);transform-origin:50% 50%;animation:roseSwayB 8.2s ease-in-out infinite alternate}
-  .card-content{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center}
-  .rings-wrap{position:relative;width:min(58vw,252px);margin:2px auto 0;animation:ringFloat 4.8s ease-in-out infinite}
-  @keyframes ringFloat{
-    0%,100%{transform:translateY(0) rotate(-1.1deg)}
-    50%{transform:translateY(-10px) rotate(1.2deg)}
-  }
-  .rings{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.68)) drop-shadow(0 0 18px rgba(241,217,138,.18))}
-  .ring-spark{transform-box:fill-box;transform-origin:center;animation:ringSpark 2.4s ease-in-out infinite}
-  .ring-spark.s2{animation-delay:.75s}.ring-spark.s3{animation-delay:1.35s}
-  @keyframes ringSpark{0%,100%{opacity:.18;transform:scale(.55) rotate(0deg)}45%{opacity:1;transform:scale(1.18) rotate(22deg)}}
-  .invite-word{
-    font-family:"Aref Ruqaa",serif;font-size:clamp(3.1rem,13vw,5.4rem);line-height:1.35;margin:0;
-    background:linear-gradient(112deg,#8a6a24,#fff0b8 38%,#d9b45c 62%,#ffeeb8);
-    background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-    animation:goldShine 6s ease-in-out infinite alternate;
-    filter:drop-shadow(0 9px 24px rgba(201,162,75,.20));
-  }
-  @keyframes goldShine{from{background-position:0% center}to{background-position:100% center}}
-  .gold-divider{display:flex;align-items:center;gap:13px;width:min(78%,390px);margin:8px auto 20px;color:var(--gold2)}
-  .gold-divider::before,.gold-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-  .gold-divider span{font-size:.95rem;text-shadow:0 0 14px rgba(241,217,138,.65)}
-  .invite-line{
-    margin:0;color:var(--ink);font-size:clamp(1.28rem,5.4vw,1.72rem);line-height:1.95;font-weight:600;
-    text-shadow:0 3px 18px rgba(0,0,0,.9);
-  }
-  .date-pill{
-    position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.35em;
-    margin:26px auto 0;padding:13px clamp(16px,5vw,34px);border:1px solid var(--gold);border-radius:16px;
-    color:var(--ink);font-size:clamp(.94rem,4.35vw,1.34rem);font-weight:800;line-height:1.5;white-space:nowrap;
-    background:rgba(3,3,3,.58);box-shadow:inset 0 0 0 3px rgba(3,3,3,.9),inset 0 0 0 4px rgba(201,162,75,.42),0 14px 34px rgba(0,0,0,.42);
-  }
-  .date-pill::before,.date-pill::after{content:"✦";color:var(--gold2);font-size:.82em}
-  .date-pill .num{font-variant-numeric:tabular-nums;color:var(--gold2);white-space:nowrap}
-  .names{
-    font-family:"Aref Ruqaa",serif;font-size:clamp(2.35rem,10.5vw,4.15rem);line-height:1.55;margin:24px 0 2px;
-    background:linear-gradient(112deg,#9a7a2e,#fff3bd 40%,#c9a24b 66%,#ffeeb8);
-    background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-    animation:goldShine 7s ease-in-out infinite alternate;
-    filter:drop-shadow(0 10px 26px rgba(0,0,0,.72));
-  }
-  .closing{
-    font-family:"Amiri",serif;font-size:clamp(1.55rem,6.4vw,2.05rem);line-height:1.85;color:var(--gold2);margin:8px 0 0;
-    text-shadow:0 3px 18px rgba(0,0,0,.9);
-  }
-  .address{
-    direction:ltr;margin:18px 0 0;color:var(--gold2);font-weight:800;
-    font-size:clamp(1.32rem,5.8vw,1.72rem);line-height:1.5;letter-spacing:.02em;
-    text-shadow:0 3px 18px rgba(0,0,0,.92);
-  }
-  .address .pin{width:.95em;height:.95em;vertical-align:-.12em;margin-right:.24em}
-  .address small{display:block;color:var(--ink);font-size:.94em;font-variant-numeric:tabular-nums}
-  .venue-row{display:flex;align-items:center;gap:12px;width:min(100%,560px);margin:24px auto 0}
-  .venue-row::before,.venue-row::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-  .venue-banner{
-    position:relative;direction:ltr;border:1px solid var(--gold);border-radius:15px;
-    padding:13px clamp(28px,8vw,54px);
-    color:var(--ink);font-size:clamp(1.72rem,8vw,2.55rem);font-weight:800;line-height:1.15;letter-spacing:.045em;white-space:nowrap;
-    background:linear-gradient(180deg,rgba(201,162,75,.13),rgba(3,3,3,.72));
-    box-shadow:inset 0 0 0 3px rgba(3,3,3,.92),inset 0 0 0 4px rgba(201,162,75,.46),0 18px 42px rgba(0,0,0,.52),0 0 28px rgba(201,162,75,.12);
-  }
-  .venue-banner::before,.venue-banner::after{
-    content:"✦";position:absolute;top:50%;transform:translateY(-50%);color:var(--gold2);font-size:.48em;
-  }
-  .venue-banner::before{left:13px}.venue-banner::after{right:13px}
+  .card::before{content:""; position:absolute; inset:12px; border:1px solid rgba(201,162,75,.5);
+    border-radius:330px 330px 20px 20px; pointer-events:none}
+  .card::after{content:""; position:absolute; inset:19px; border:1px solid rgba(201,162,75,.22);
+    border-radius:322px 322px 16px 16px; pointer-events:none}
+  .card > *{position:relative; z-index:1}
+  .ornament{color:var(--gold); font-size:1.3rem; letter-spacing:.6em; margin-bottom:6px}
+  .basmala{font-family:"Amiri",serif; font-size:clamp(1.35rem,5vw,1.8rem); color:var(--gold2); margin:0 0 18px}
+  .verse{font-family:"Amiri",serif; font-size:clamp(1.05rem,4.4vw,1.3rem); line-height:2.1; color:var(--ink); margin:0 auto 8px; max-width:520px}
+  .verse-ref{color:var(--muted); font-size:.9rem; margin:0 0 26px}
+  .divider{display:flex; align-items:center; gap:14px; justify-content:center; margin:24px auto; max-width:380px}
+  .divider::before,.divider::after{content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .divider span{color:var(--gold); font-size:1rem}
+  .invite-line{font-size:clamp(1.15rem,4.6vw,1.35rem); line-height:2; color:var(--ink); margin:0; font-weight:500}
+  .names{font-family:"Aref Ruqaa",serif; line-height:1.6; margin:14px 0 4px;
+    font-size:clamp(2.3rem,10.5vw,4rem);
+    background:linear-gradient(115deg,#8a6a24,#f6e3a1 38%,#c9a24b 62%,#ffeeb8);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .rings{width:74px; height:52px; margin:10px auto 2px; display:block}
+  .date-grid{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px;
+    max-width:480px; margin:26px auto 6px}
+  .date-cell{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:12px 4px}
+  .date-cell b{display:block; font-size:1.15rem; color:var(--gold2); font-variant-numeric:tabular-nums}
+  .date-cell small{color:var(--muted)}
+  .date-big{font-family:"Amiri",serif; font-size:3.4rem; line-height:1; color:var(--ink); padding:0 8px}
+  .date-big small{display:block; font-family:"Tajawal"; font-size:.95rem; color:var(--muted); margin-top:6px}
+  .date-pill{display:inline-block; margin:26px auto 0; border:1px solid var(--gold); border-radius:16px;
+    padding:12px 34px; font-size:clamp(1.1rem,4.8vw,1.3rem); font-weight:700; color:var(--ink);
+    background:rgba(201,162,75,.07); box-shadow:inset 0 0 0 3px #0b0a08, inset 0 0 0 4px rgba(201,162,75,.4)}
+  .date-pill .num{font-variant-numeric:tabular-nums; color:var(--gold2)}
 
-  /* ---------- Countdown + actions below the card ---------- */
-  .below-card{
-    width:min(100%,700px);margin:18px auto 0;text-align:center;
-    border:1px solid rgba(201,162,75,.42);border-radius:7px;
-    padding:24px 18px 26px;
-    background:linear-gradient(180deg,rgba(18,16,12,.92),rgba(5,5,5,.94));
-    box-shadow:0 28px 70px rgba(0,0,0,.66),inset 0 0 0 5px rgba(3,3,3,.72),inset 0 0 0 6px rgba(201,162,75,.24);
-  }
-  .cd-label{color:var(--muted);margin:0 0 14px;font-weight:700}
-  .countdown{display:flex;gap:10px;justify-content:center;max-width:500px;margin:0 auto}
-  .cd{flex:1;background:rgba(201,162,75,.075);border:1px solid var(--line);border-radius:13px;padding:12px 2px 9px}
-  .cd b{display:block;font-size:1.68rem;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.12}
-  .cd small{color:var(--muted);font-size:.84rem}
-  .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+  .countdown{display:flex; gap:10px; justify-content:center; margin:30px auto 4px; max-width:480px}
+  .cd{flex:1; background:rgba(201,162,75,.08); border:1px solid var(--line); border-radius:14px; padding:12px 2px 9px}
+  .cd b{display:block; font-size:1.7rem; color:var(--gold2); font-variant-numeric:tabular-nums; line-height:1.1}
+  .cd small{color:var(--muted); font-size:.82rem}
+  .cd-label{color:var(--muted); margin:26px 0 0}
+
+  .closing{font-family:"Amiri",serif; font-size:clamp(1.5rem,6vw,1.9rem); color:var(--gold2); line-height:1.9; margin:6px 0 0}
+  .address{margin:20px 0 0; direction:ltr; color:var(--gold2); font-weight:700;
+    font-size:clamp(1.25rem,5.4vw,1.55rem); line-height:1.55; letter-spacing:.02em}
+  .address .pin{width:.95em; height:.95em; vertical-align:-.12em; margin-right:.25em}
+  .address small{display:block; font-size:.92em; color:var(--ink); font-variant-numeric:tabular-nums}
+  .venue-row{display:flex; align-items:center; gap:14px; justify-content:center; margin:22px auto 0; max-width:480px}
+  .venue-row::before,.venue-row::after{content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .venue-pill{direction:ltr; border:1px solid var(--gold); border-radius:14px; padding:10px 34px;
+    font-size:clamp(1.2rem,5.4vw,1.45rem); font-weight:700; letter-spacing:.05em; color:var(--ink);
+    background:rgba(201,162,75,.07); box-shadow:inset 0 0 0 3px #0b0a08, inset 0 0 0 4px rgba(201,162,75,.4)}
+
+  .actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:30px}
   .btn{
-    border:1px solid var(--gold);border-radius:999px;padding:12px 25px;font-size:1rem;font-weight:800;
-    background:linear-gradient(120deg,#a8842f,#ecd284 55%,#b18d36);color:#191204;
-    box-shadow:0 12px 28px rgba(201,162,75,.26);transition:transform .15s ease;
-    text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+    border:1px solid var(--gold); border-radius:999px; padding:12px 26px; font-size:1rem; font-weight:800;
+    background:linear-gradient(120deg,#a8842f,#e8cd7d 55%,#b18d36); color:#191204;
+    box-shadow:0 12px 28px rgba(201,162,75,.28); transition:transform .15s ease;
+    text-decoration:none; display:inline-flex; align-items:center; justify-content:center; min-height:44px;
   }
   .btn:active{transform:scale(.97)}
-  .btn.ghost{background:rgba(3,3,3,.35);color:var(--gold2);box-shadow:none}
-  .replay-row{margin-top:16px}
-  .toast{
-    position:fixed;z-index:80;left:50%;
-    bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translate(-50%,80px);background:#1b180f;color:var(--gold2);border:1px solid var(--gold);
-    border-radius:999px;padding:12px 24px;font-weight:700;transition:transform .35s ease;
-    max-width:92vw;text-align:center;
-  }
+  .btn.ghost{background:transparent; color:var(--gold2); box-shadow:none}
+  .replay-row{margin-top:18px}
+  .toast{position:fixed; z-index:80; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,80px); background:#1b180f; color:var(--gold2); border:1px solid var(--gold);
+    border-radius:999px; padding:12px 24px; font-weight:700; transition:transform .35s ease; max-width:92vw; text-align:center}
   .toast.show{transform:translate(-50%,0)}
 
   @media (max-width:520px){
-    #invite{padding:10px 8px 46px}
-    .card{min-height:calc(100svh - 20px);padding:22px 20px 32px}
-    .card::before{inset:7px}.card::after{inset:12px}
-    .card-roses{width:168px}
-    .card-roses.tl{top:-10px;left:-14px}
-    .card-roses.br{right:-14px;bottom:-10px}
-    .rings-wrap{width:min(56vw,212px)}
-    .invite-word{font-size:4rem;line-height:1.25}
-    .gold-divider{margin:4px auto 13px}
-    .invite-line{font-size:1.24rem;line-height:1.78}
-    .date-pill{margin-top:18px;padding:10px 16px}
-    .names{font-size:2.58rem;line-height:1.45;margin-top:16px}
-    .closing{font-size:1.48rem;margin-top:4px}
-    .address{font-size:1.28rem;margin-top:11px}
-    .venue-row{gap:7px;margin-top:17px}
-    .venue-banner{padding:10px 30px;font-size:1.9rem}
-    .below-card{padding:22px 13px 24px}
-    .cd b{font-size:1.38rem}
-    .env-stage{padding-top:58px}
+    .card{padding:52px 18px 38px; border-radius:220px 220px 22px 22px}
+    .card::before{inset:8px; border-radius:214px 214px 18px 18px}
+    .card::after{inset:14px; border-radius:208px 208px 14px 14px}
+    .env-stage{padding-top:56px}
     .seal{width:78px;height:78px}
-    .scene-roses{width:142px}
+    .date-big{font-size:2.7rem}
+    .date-cell b{font-size:1rem}
+    .cd b{font-size:1.4rem}
+    .venue-pill{padding:9px 22px}
+    .date-pill{padding:9px 18px; font-size:1.02rem}
   }
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
     html{scroll-behavior:auto}
   }
 </style>
 </head>
 <body>
-
-<!-- Reusable artwork: white roses + flowing gold waves -->
-<svg class="svg-defs" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="petalGrad" cx="38%" cy="30%" r="78%">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".48" stop-color="#fff7e8"/>
-      <stop offset=".8" stop-color="#eadfc8"/>
-      <stop offset="1" stop-color="#cbb98f"/>
-    </radialGradient>
-    <radialGradient id="petalCore" cx="42%" cy="36%" r="72%">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".62" stop-color="#fff3dc"/>
-      <stop offset="1" stop-color="#d9c49c"/>
-    </radialGradient>
-    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#36533a"/>
-      <stop offset=".55" stop-color="#17291c"/>
-      <stop offset="1" stop-color="#0b1710"/>
-    </linearGradient>
-    <linearGradient id="waveGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8a6a24" stop-opacity="0"/>
-      <stop offset=".28" stop-color="#c9a24b" stop-opacity=".72"/>
-      <stop offset=".52" stop-color="#fff0b8" stop-opacity=".95"/>
-      <stop offset=".76" stop-color="#c9a24b" stop-opacity=".62"/>
-      <stop offset="1" stop-color="#8a6a24" stop-opacity="0"/>
-    </linearGradient>
-
-    <path id="rosePetal" d="M0,-44 C24,-40 40,-18 36,5 C32,29 14,44 0,44 C-15,44 -33,28 -36,4 C-39,-19 -23,-40 0,-44 Z"/>
-    <g id="roseHead">
-      <use href="#rosePetal" fill="url(#petalGrad)" stroke="rgba(176,151,105,.42)" stroke-width="1.4"/>
-      <use href="#rosePetal" transform="rotate(72) scale(.94)" fill="url(#petalGrad)" stroke="rgba(176,151,105,.38)" stroke-width="1.3"/>
-      <use href="#rosePetal" transform="rotate(144) scale(.9)" fill="url(#petalGrad)" stroke="rgba(176,151,105,.36)" stroke-width="1.3"/>
-      <use href="#rosePetal" transform="rotate(216) scale(.94)" fill="url(#petalGrad)" stroke="rgba(176,151,105,.38)" stroke-width="1.3"/>
-      <use href="#rosePetal" transform="rotate(288) scale(.9)" fill="url(#petalGrad)" stroke="rgba(176,151,105,.36)" stroke-width="1.3"/>
-      <circle r="27" fill="url(#petalCore)" stroke="rgba(190,164,112,.45)" stroke-width="1.2"/>
-      <path d="M-20,3 C-15,-17 15,-20 20,-3 C24,13 5,24 -8,17 C-19,11 -16,-6 -4,-8 C6,-10 11,1 4,7 C-2,12 -9,7 -7,0" fill="none" stroke="#c9ad76" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-25,-9 C-12,-24 13,-25 25,-10 M-27,12 C-13,27 14,27 27,11" fill="none" stroke="rgba(190,164,112,.55)" stroke-width="2" stroke-linecap="round"/>
-    </g>
-    <g id="roseLeaf">
-      <path d="M0,0 C34,-30 76,-27 98,0 C72,27 30,28 0,0 Z" fill="url(#leafGrad)" stroke="rgba(201,162,75,.38)" stroke-width="1.3"/>
-      <path d="M4,0 C34,-7 66,-6 94,0" fill="none" stroke="rgba(241,217,138,.34)" stroke-width="1.6"/>
-    </g>
-    <g id="roseBud">
-      <path d="M0,28 C-20,8 -18,-24 0,-38 C18,-24 20,8 0,28 Z" fill="url(#petalGrad)" stroke="rgba(176,151,105,.45)" stroke-width="1.3"/>
-      <path d="M0,-34 C-8,-16 -7,6 0,24 M0,-34 C9,-15 8,7 0,24" fill="none" stroke="#c9ad76" stroke-width="2"/>
-      <path d="M-18,22 C-8,34 8,34 18,22 L8,42 L0,32 L-8,42 Z" fill="url(#leafGrad)" stroke="rgba(201,162,75,.35)"/>
-    </g>
-
-    <symbol id="roseCluster" viewBox="0 0 292 244">
-      <use href="#roseLeaf" transform="translate(18 58) rotate(24) scale(1.05)"/>
-      <use href="#roseLeaf" transform="translate(42 142) rotate(-18) scale(.95)"/>
-      <use href="#roseLeaf" transform="translate(118 30) rotate(48) scale(.82)"/>
-      <use href="#roseLeaf" transform="translate(142 132) rotate(8) scale(.9)"/>
-      <use href="#roseLeaf" transform="translate(26 196) rotate(-42) scale(.78)"/>
-      <use href="#roseHead" transform="translate(70 70) scale(1.08)"/>
-      <use href="#roseHead" transform="translate(148 48) scale(.78)"/>
-      <use href="#roseHead" transform="translate(48 150) scale(.74)"/>
-      <use href="#roseHead" transform="translate(190 104) scale(.52)"/>
-      <use href="#roseBud" transform="translate(126 128) scale(.82) rotate(18)"/>
-      <use href="#roseBud" transform="translate(214 48) scale(.58) rotate(42)"/>
-      <circle cx="226" cy="132" r="3" fill="#f1d98a" opacity=".85"/>
-      <circle cx="104" cy="196" r="2.4" fill="#f1d98a" opacity=".7"/>
-      <circle cx="248" cy="82" r="2" fill="#fff0b8" opacity=".8"/>
-    </symbol>
-
-    <symbol id="goldWaves" viewBox="0 0 800 1100" preserveAspectRatio="none">
-      <g fill="none" stroke="url(#waveGold)" stroke-linecap="round">
-        <path d="M-80,150 C150,40 285,300 520,190 C680,115 760,210 900,120" stroke-width="2.4" opacity=".62"/>
-        <path d="M-90,205 C130,95 300,350 545,235 C700,162 780,260 910,170" stroke-width="1.2" opacity=".42"/>
-        <path d="M-70,880 C170,760 300,1010 540,900 C700,828 785,930 900,845" stroke-width="2.6" opacity=".66"/>
-        <path d="M-90,945 C150,825 320,1075 565,960 C715,890 795,985 910,905" stroke-width="1.2" opacity=".44"/>
-        <path d="M-60,520 C170,430 250,650 470,555 C650,478 735,585 880,500" stroke-width="1" opacity=".24"/>
-        <path d="M70,-60 C160,220 20,430 110,680 C175,860 90,1010 150,1160" stroke-width="1.3" opacity=".34"/>
-        <path d="M730,-60 C640,220 790,430 700,680 C635,860 720,1010 660,1160" stroke-width="1.3" opacity=".34"/>
-      </g>
-      <g fill="#f1d98a">
-        <circle cx="118" cy="250" r="2.2" opacity=".65"/><circle cx="674" cy="300" r="1.8" opacity=".55"/>
-        <circle cx="150" cy="790" r="1.8" opacity=".5"/><circle cx="650" cy="820" r="2.3" opacity=".62"/>
-        <circle cx="400" cy="96" r="1.7" opacity=".5"/><circle cx="410" cy="1010" r="1.9" opacity=".55"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
-
-<svg class="bg-waves" aria-hidden="true"><use href="#goldWaves"></use></svg>
-<canvas id="falling" aria-hidden="true"></canvas>
+<canvas id="sparkles" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <!-- ===== Surprise envelope ===== -->
 <section id="scene" aria-label="مفاجأة الدعوة">
-  <svg class="scene-roses tl" viewBox="0 0 292 244" aria-hidden="true"><use href="#roseCluster"></use></svg>
-  <svg class="scene-roses br" viewBox="0 0 292 244" aria-hidden="true"><use href="#roseCluster"></use></svg>
-
   <p class="scene-kicker">دَعْوَة خَاصَّة</p>
   <h1 class="scene-title">وصلتك دعوة</h1>
   <p class="scene-sub">في ظرفٍ أسود… وداخله فرحة كبيرة</p>
 
   <div class="env-stage">
-    <button class="envelope" id="envelope" type="button" aria-label="افتح ظرف الدعوة">
+    <button class="envelope" id="envelope" aria-label="افتح ظرف الدعوة">
       <span class="env-letter" aria-hidden="true">
         <span class="l-small">حفل زفاف</span>
         <span class="l-names">رضوان محمد المحمود</span>
@@ -426,84 +225,28 @@
 
 <!-- ===== Invitation ===== -->
 <main id="invite" aria-label="بطاقة دعوة الزفاف">
-  <article class="card" id="inviteCard" tabindex="-1">
-    <svg class="card-waves" aria-hidden="true"><use href="#goldWaves"></use></svg>
-    <div class="silk-sheen" aria-hidden="true"></div>
-    <svg class="card-roses tl" viewBox="0 0 292 244" aria-hidden="true"><use href="#roseCluster"></use></svg>
-    <svg class="card-roses br" viewBox="0 0 292 244" aria-hidden="true"><use href="#roseCluster"></use></svg>
+  <article class="card">
+    <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
+    <p class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p class="verse">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</p>
+    <p class="verse-ref">سورة الروم — الآية ٢١</p>
 
-    <div class="card-content">
-      <div class="rings-wrap" aria-hidden="true">
-        <svg class="rings" viewBox="0 0 240 176">
-          <defs>
-            <linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#7c5c1d"/>
-              <stop offset=".28" stop-color="#f6e3a1"/>
-              <stop offset=".52" stop-color="#c9a24b"/>
-              <stop offset=".76" stop-color="#fff0b8"/>
-              <stop offset="1" stop-color="#8a6a24"/>
-            </linearGradient>
-            <linearGradient id="diamondGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffffff"/>
-              <stop offset=".45" stop-color="#dff4ff"/>
-              <stop offset=".72" stop-color="#fff3bd"/>
-              <stop offset="1" stop-color="#a9c8d8"/>
-            </linearGradient>
-          </defs>
+    <div class="divider" aria-hidden="true"><span>◆</span></div>
 
-          <!-- left ring -->
-          <circle cx="91" cy="99" r="54" fill="none" stroke="url(#ringGold)" stroke-width="13"/>
-          <circle cx="91" cy="99" r="60.5" fill="none" stroke="rgba(255,240,184,.55)" stroke-width="1.6"/>
-          <circle cx="91" cy="99" r="47.5" fill="none" stroke="rgba(90,64,12,.55)" stroke-width="1.4"/>
-          <!-- right ring over the left at the top crossing -->
-          <circle cx="149" cy="99" r="54" fill="none" stroke="url(#ringGold)" stroke-width="13"/>
-          <circle cx="149" cy="99" r="60.5" fill="none" stroke="rgba(255,240,184,.55)" stroke-width="1.6"/>
-          <circle cx="149" cy="99" r="47.5" fill="none" stroke="rgba(90,64,12,.55)" stroke-width="1.4"/>
-          <!-- left ring woven back over the right at the bottom crossing -->
-          <path d="M137 128 A54 54 0 0 1 96 153" fill="none" stroke="url(#ringGold)" stroke-width="13" stroke-linecap="round"/>
-          <path d="M142 124 A60.5 60.5 0 0 1 96 159.5" fill="none" stroke="rgba(255,240,184,.5)" stroke-width="1.5"/>
+    <p class="invite-line">بكل الحب والمودة، أتشرف بدعوتكم<br>لحضور حفل زفافي</p>
 
-          <!-- small diamond on the left ring -->
-          <g stroke="#8a6a24" stroke-width="1.4">
-            <path d="M91 18 L104 32 L91 47 L78 32 Z" fill="url(#diamondGrad)"/>
-            <path d="M78 32 H104 M91 18 L84 32 L91 47 M91 18 L98 32 L91 47" fill="none" stroke="rgba(122,92,29,.55)"/>
-          </g>
-          <!-- main diamond on the right ring -->
-          <g stroke="#8a6a24" stroke-width="1.6">
-            <path d="M149 8 L168 27 L149 49 L130 27 Z" fill="url(#diamondGrad)"/>
-            <path d="M130 27 H168 M149 8 L139 27 L149 49 M149 8 L159 27 L149 49 M139 27 H159" fill="none" stroke="rgba(122,92,29,.58)"/>
-          </g>
-          <path d="M139 43 L149 53 L159 43" fill="none" stroke="url(#ringGold)" stroke-width="5" stroke-linecap="round"/>
+    <svg class="rings" viewBox="0 0 80 56" fill="none" stroke="url(#gld)" stroke-width="3" aria-hidden="true">
+      <defs><linearGradient id="gld" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8a6a24"/><stop offset=".5" stop-color="#f6e3a1"/><stop offset="1" stop-color="#c9a24b"/>
+      </linearGradient></defs>
+      <circle cx="31" cy="36" r="17"/><circle cx="51" cy="36" r="17"/>
+      <path d="M51 6 L59 15 L51 23 L43 15 Z" fill="#f1d98a" stroke="none"/>
+    </svg>
 
-          <g fill="#fff3bd">
-            <path class="ring-spark s1" d="M178 18 L181 29 L192 32 L181 35 L178 46 L175 35 L164 32 L175 29 Z"/>
-            <path class="ring-spark s2" d="M58 30 L60.5 38 L68 40.5 L60.5 43 L58 51 L55.5 43 L48 40.5 L55.5 38 Z"/>
-            <path class="ring-spark s3" d="M205 82 L207 89 L214 91 L207 93 L205 100 L203 93 L196 91 L203 89 Z"/>
-          </g>
-        </svg>
-      </div>
+    <h2 class="names">رضوان محمد المحمود</h2>
 
-      <h2 class="invite-word">دعوة</h2>
-      <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+    <p class="date-pill">يوم الجمعة المصادف <span class="num" dir="ltr">25.12.2026</span><br>الساعة <span class="num" dir="ltr">12:00</span></p>
 
-      <p class="invite-line">بكل الحب والمودة،<br>أتشرف بدعوتكم لحضور حفل زفافي</p>
-
-      <p class="date-pill">يوم الجمعة المصادف <span class="num" dir="ltr">25.12.2026</span></p>
-
-      <h3 class="names">رضوان محمد المحمود</h3>
-
-      <p class="closing">بحضوركم تكتمل فرحتنا</p>
-
-      <p class="address">
-        <svg class="pin" viewBox="0 0 24 24" fill="#c9a24b" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Mühlenschutt 4
-        <small>42103</small>
-      </p>
-
-      <div class="venue-row"><span class="venue-banner">Nichan Event</span></div>
-    </div>
-  </article>
-
-  <section class="below-card" aria-label="العد التنازلي وأزرار الدعوة">
     <p class="cd-label">العدّ التنازلي ليوم الفرح</p>
     <div class="countdown" role="timer" aria-label="العد التنازلي ليوم الفرح">
       <div class="cd"><b id="cdD">0</b><small>يوم</small></div>
@@ -512,8 +255,18 @@
       <div class="cd"><b id="cdS">0</b><small>ثانية</small></div>
     </div>
 
+    <div class="divider" aria-hidden="true"><span>◆</span></div>
+
+    <p class="closing">بحضوركم تكتمل فرحتنا</p>
+
+    <p class="address">
+      <svg class="pin" viewBox="0 0 24 24" fill="#c9a24b" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Mühlenschutt 4
+      <small>42103 Wuppertal</small>
+    </p>
+    <div class="venue-row"><span class="venue-pill">Nichan Event</span></div>
+
     <div class="actions">
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nichan+Event+M%C3%BChlenschutt+4+42103" target="_blank" rel="noopener">الموقع على الخريطة</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nichan+Event+M%C3%BChlenschutt+4+42103+Wuppertal" target="_blank" rel="noopener">الموقع على الخريطة</a>
       <button class="btn ghost" id="calBtn" type="button">أضف إلى التقويم</button>
       <button class="btn ghost" id="copyBtn" type="button">انسخ نص الدعوة</button>
     </div>
@@ -521,7 +274,7 @@
     <div class="replay-row">
       <button class="btn ghost" id="replayBtn" type="button">↺ أعد المفاجأة</button>
     </div>
-  </section>
+  </article>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -531,156 +284,69 @@
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* Wedding day: Friday 25 December 2026 (no start time was given, so the
-     countdown and calendar entry use the whole day). */
-  var WEDDING = new Date(2026, 11, 25);
+  /* Wedding: Friday 25 December 2026 at 12:00 Europe/Berlin (CET, UTC+1). */
+  var WEDDING = new Date("2026-12-25T12:00:00+01:00");
 
-  /* ---- falling white petals + gold confetti / dust ---- */
-  var fc = $("falling"), fctx = fc.getContext("2d");
-  var fallW = 0, fallH = 0, particles = [], lastFall = 0;
-  var goldColors = ["#f1d98a","#c9a24b","#ffeeb8","#a8842f","#fff6d8"];
-
-  function makeParticle(anywhere){
-    var petal = Math.random() < 0.34;
-    return {
-      petal: petal,
-      x: Math.random() * fallW,
-      y: anywhere ? Math.random() * fallH : -30 - Math.random() * 60,
-      size: petal ? 5.5 + Math.random() * 7.5 : 2 + Math.random() * 4.5,
-      speed: petal ? 20 + Math.random() * 24 : 34 + Math.random() * 52,
-      sway: 14 + Math.random() * 30,
-      phase: Math.random() * Math.PI * 2,
-      swaySpeed: .45 + Math.random() * .75,
-      rot: Math.random() * Math.PI * 2,
-      vr: (Math.random() - .5) * (petal ? 1.5 : 3.2),
-      alpha: petal ? .42 + Math.random() * .38 : .45 + Math.random() * .55,
-      rect: !petal && Math.random() < .58,
-      color: goldColors[Math.floor(Math.random() * goldColors.length)]
-    };
+  /* ---- ambient gold dust ---- */
+  var sc = $("sparkles"), sctx = sc.getContext("2d"), motes = [];
+  function sizeCanvas(c){ c.width = innerWidth; c.height = innerHeight; }
+  function initMotes(){
+    sizeCanvas(sc); motes = [];
+    var n = Math.min(90, Math.floor(innerWidth/14));
+    for(var i=0;i<n;i++) motes.push({x:Math.random()*sc.width, y:Math.random()*sc.height,
+      r:.6+Math.random()*1.9, s:.12+Math.random()*.4, p:Math.random()*Math.PI*2});
   }
-  function initFalling(){
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-    fallW = window.innerWidth; fallH = window.innerHeight;
-    fc.width = Math.round(fallW * dpr); fc.height = Math.round(fallH * dpr);
-    fctx.setTransform(dpr,0,0,dpr,0,0);
-    var count = Math.max(30, Math.min(64, Math.round(fallW / 18)));
-    particles = [];
-    for(var i=0;i<count;i++) particles.push(makeParticle(true));
-    if(reduced) drawFalling(0, true);
-  }
-  function drawPetal(p, x){
-    var s = p.size;
-    fctx.save();
-    fctx.translate(x, p.y);
-    fctx.rotate(p.rot);
-    fctx.globalAlpha = p.alpha;
-    fctx.beginPath();
-    fctx.moveTo(0,-s);
-    fctx.bezierCurveTo(s*.78,-s*.58,s*.66,s*.66,0,s);
-    fctx.bezierCurveTo(-s*.66,s*.66,-s*.78,-s*.58,0,-s);
-    fctx.closePath();
-    fctx.fillStyle = "#fff8ea";
-    fctx.fill();
-    fctx.strokeStyle = "rgba(205,178,126,.5)";
-    fctx.lineWidth = 1;
-    fctx.stroke();
-    fctx.beginPath();
-    fctx.moveTo(0,-s*.72);
-    fctx.quadraticCurveTo(s*.16,0,0,s*.74);
-    fctx.strokeStyle = "rgba(201,173,118,.42)";
-    fctx.stroke();
-    fctx.restore();
-  }
-  function drawFalling(now, still){
-    fctx.clearRect(0,0,fallW,fallH);
-    var dt = still ? 0 : Math.min(.033, Math.max(.001,(now-lastFall)/1000 || .016));
-    lastFall = now;
-    for(var i=0;i<particles.length;i++){
-      var p = particles[i];
-      if(!still){
-        p.y += p.speed * dt;
-        p.rot += p.vr * dt;
-        if(p.y > fallH + 34){
-          particles[i] = p = makeParticle(false);
-        }
-      }
-      var x = p.x + Math.sin(now/1000 * p.swaySpeed + p.phase) * p.sway;
-      if(p.petal){
-        drawPetal(p, x);
-      }else if(p.rect){
-        fctx.save();
-        fctx.translate(x,p.y);
-        fctx.rotate(p.rot);
-        fctx.globalAlpha = p.alpha;
-        fctx.fillStyle = p.color;
-        fctx.fillRect(-p.size*.75,-p.size*.42,p.size*1.5,p.size*.84);
-        fctx.restore();
-      }else{
-        fctx.save();
-        fctx.globalAlpha = p.alpha * (.62 + .38*Math.sin(now/420 + p.phase));
-        fctx.beginPath();
-        fctx.arc(x,p.y,p.size*.48,0,6.283);
-        fctx.fillStyle = p.color;
-        fctx.shadowColor = "rgba(241,217,138,.85)";
-        fctx.shadowBlur = 7;
-        fctx.fill();
-        fctx.restore();
-      }
+  function drawMotes(t){
+    sctx.clearRect(0,0,sc.width,sc.height);
+    for(var i=0;i<motes.length;i++){ var m=motes[i];
+      m.y -= m.s; if(m.y < -4){ m.y = sc.height+4; m.x = Math.random()*sc.width; }
+      var a = .25 + .55*Math.abs(Math.sin(t/900 + m.p));
+      sctx.beginPath(); sctx.arc(m.x + Math.sin(t/1400+m.p)*8, m.y, m.r, 0, 6.283);
+      sctx.fillStyle = "rgba(241,217,138,"+a.toFixed(3)+")"; sctx.fill();
     }
-    if(!reduced) requestAnimationFrame(drawFalling);
+    if(!reduced) requestAnimationFrame(drawMotes);
   }
-  initFalling();
-  if(!reduced) requestAnimationFrame(drawFalling);
+  initMotes(); requestAnimationFrame(drawMotes);
+  addEventListener("resize", function(){ initMotes(); sizeCanvas($("confetti")); });
 
-  /* ---- gold confetti burst when the envelope opens ---- */
-  var cc = $("confetti"), cctx = cc.getContext("2d");
-  function sizeConfetti(){ cc.width = window.innerWidth; cc.height = window.innerHeight; }
-  sizeConfetti();
+  /* ---- confetti burst ---- */
+  var cc = $("confetti"), cctx = cc.getContext("2d"); sizeCanvas(cc);
   function burst(){
     if(reduced) return;
-    var parts = [];
-    for(var i=0;i<175;i++){
+    var parts = [], colors = ["#f1d98a","#c9a24b","#ffeeb8","#a8842f","#fff6d8"];
+    for(var i=0;i<170;i++){
       var ang = Math.random()*Math.PI*2, v = 3+Math.random()*9;
-      parts.push({x:cc.width/2,y:cc.height*.38,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v-4,
-        w:4+Math.random()*6,h:3+Math.random()*4,rot:Math.random()*6.28,vr:(Math.random()-.5)*.3,
-        col:goldColors[i%goldColors.length],life:1});
+      parts.push({x:cc.width/2, y:cc.height*0.38, vx:Math.cos(ang)*v, vy:Math.sin(ang)*v-4,
+        w:4+Math.random()*6, h:3+Math.random()*4, rot:Math.random()*6.28, vr:(Math.random()-.5)*.3,
+        col:colors[i%colors.length], life:1});
     }
     var start = performance.now();
     (function tick(now){
       var el = (now-start)/1000;
       cctx.clearRect(0,0,cc.width,cc.height);
       parts.forEach(function(p){
-        p.x += p.vx; p.y += p.vy; p.vy += .16; p.vx *= .99; p.rot += p.vr; p.life = 1-el/3.4;
+        p.x+=p.vx; p.y+=p.vy; p.vy+=.16; p.vx*=.99; p.rot+=p.vr; p.life=1-el/3.4;
         if(p.life<=0) return;
         cctx.save(); cctx.translate(p.x,p.y); cctx.rotate(p.rot);
-        cctx.globalAlpha = Math.max(0,p.life); cctx.fillStyle = p.col;
+        cctx.globalAlpha=Math.max(0,p.life); cctx.fillStyle=p.col;
         cctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cctx.restore();
       });
-      if(el<3.4) requestAnimationFrame(tick);
-      else cctx.clearRect(0,0,cc.width,cc.height);
+      if(el<3.4) requestAnimationFrame(tick); else cctx.clearRect(0,0,cc.width,cc.height);
     })(start);
   }
-  var resizeTimer;
-  window.addEventListener("resize", function(){
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function(){ initFalling(); sizeConfetti(); }, 140);
-  });
 
   /* ---- toast ---- */
   var toastTimer;
   function toast(msg){
-    var t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); },2600);
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
   }
 
   /* ---- countdown to the wedding day ---- */
   function tickCountdown(){
     var diff = WEDDING - new Date();
-    if(diff<0) diff = 0;
-    var s = Math.floor(diff/1000);
+    if(diff<0) diff=0;
+    var s=Math.floor(diff/1000);
     $("cdD").textContent = Math.floor(s/86400);
     $("cdH").textContent = Math.floor(s%86400/3600);
     $("cdM").textContent = Math.floor(s%3600/60);
@@ -689,68 +355,60 @@
   setInterval(tickCountdown,1000);
   tickCountdown();
 
-  /* ---- open / replay the surprise envelope ---- */
-  var opened = false;
+  /* ---- open the envelope ---- */
+  var opened=false;
   $("envelope").addEventListener("click", function(){
-    if(opened) return;
-    opened = true;
+    if(opened) return; opened=true;
     this.classList.add("opening");
+    var delay = reduced ? 60 : 1750;
     setTimeout(function(){
       $("scene").classList.add("gone");
       $("invite").classList.add("show");
       window.scrollTo(0,0);
       burst();
-      setTimeout(function(){
-        $("scene").style.display = "none";
-        $("inviteCard").focus({preventScroll:true});
-      },750);
-    }, reduced ? 60 : 1750);
+      setTimeout(function(){ $("scene").style.display="none"; }, 750);
+    }, delay);
   });
   $("replayBtn").addEventListener("click", function(){
-    opened = false;
+    opened=false;
     $("invite").classList.remove("show");
-    var scene = $("scene");
-    scene.style.display = "";
+    var scene=$("scene"); scene.style.display="";
     requestAnimationFrame(function(){ scene.classList.remove("gone"); });
     $("envelope").classList.remove("opening");
     window.scrollTo(0,0);
-    $("envelope").focus({preventScroll:true});
   });
 
-  /* ---- calendar download (all-day event) ---- */
+  /* ---- calendar download (25 Dec 2026, 12:00 Europe/Berlin = 11:00 UTC) ---- */
   $("calBtn").addEventListener("click", function(){
-    var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding Invite//AR","BEGIN:VEVENT",
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding Invite//AR","BEGIN:VEVENT",
       "UID:"+Date.now()+"@wedding-invite",
-      "DTSTART;VALUE=DATE:20261225","DTEND;VALUE=DATE:20261226",
+      "DTSTART:20261225T110000Z",
       "SUMMARY:حفل زفاف رضوان محمد المحمود",
-      "LOCATION:Nichan Event\\, Mühlenschutt 4\\, 42103",
+      "LOCATION:Nichan Event\\, Mühlenschutt 4\\, 42103 Wuppertal",
       "DESCRIPTION:بكل الحب والمودة، أتشرف بدعوتكم لحضور حفل زفافي — بحضوركم تكتمل فرحتنا",
       "END:VEVENT","END:VCALENDAR"].join("\r\n");
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
-    a.download = "wedding-invite.ics";
-    document.body.appendChild(a); a.click(); a.remove();
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+    a.download="wedding-invite.ics"; document.body.appendChild(a); a.click(); a.remove();
     toast("تم تنزيل موعد الحفل — افتحه ليُضاف إلى تقويمك");
   });
 
   /* ---- copy invitation text ---- */
   $("copyBtn").addEventListener("click", function(){
-    var text = "دعوة\nبكل الحب والمودة، أتشرف بدعوتكم لحضور حفل زفافي\n"+
-      "يوم الجمعة المصادف 25.12.2026\nرضوان محمد المحمود\nبحضوركم تكتمل فرحتنا\n"+
-      "Mühlenschutt 4, 42103\nNichan Event";
+    var text="دعوة\nبكل الحب والمودة، أتشرف بدعوتكم لحضور حفل زفافي\n"+
+      "يوم الجمعة المصادف 25.12.2026\nالساعة 12:00\nرضوان محمد المحمود\nبحضوركم تكتمل فرحتنا\n"+
+      "Nichan Event\nMühlenschutt 4\n42103 Wuppertal";
     function done(){ toast("تم نسخ نص الدعوة"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
     function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed"; ta.style.opacity = "0";
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0";
       document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); done(); }
-      catch(e){ toast("تعذّر النسخ على هذا الجهاز"); }
+      try{ document.execCommand("copy"); done(); }catch(e){ toast("تعذّر النسخ على هذا الجهاز"); }
       ta.remove();
     }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done,fallback);
-    }else fallback();
   });
 })();
 </script>
